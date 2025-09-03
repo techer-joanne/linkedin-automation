@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "file_access": {
+      "enabled": true,
+      "allowed_paths": [
+        "C:\\Users\\joann\\Desktop\\Projet_code\\likedin_ajout"
+      ]
+    },
+    "network_access": {
+      "enabled": true,
+      "allowed_domains": [
+        "linkedin.com",
+        "www.linkedin.com",
+        "github.com",
+        "api.github.com"
+      ]
+    },
+    "browser_automation": {
+      "enabled": true,
+      "headless": false,
+      "allow_cookies": true,
+      "allow_screenshots": true,
+      "user_data_dir": "C:\\Users\\joann\\AppData\\Local\\Google\\Chrome\\User Data\\Default"
+    },
+    "execution": {
+      "python": true,
+      "playwright": true,
+      "asyncio": true,
+      "bash": true,
+      "git": true
+    }
+  },
+  "project": {
+    "name": "LinkedIn Automation",
+    "type": "web_automation",
+    "language": "python",
+    "version": "1.0.0",
+    "description": "Automatisation d'invitations LinkedIn ciblées avec Playwright"
+  },
+  "scripts": {
+    "main": "scripts/link_jo/AJOUE_LINKDIN_FAST.py",
+    "debug": "scripts/link_jo/AJOUE_LINKDIN_MODAL_DEBUG.py",
+    "modal": "scripts/link_jo/AJOUE_LINKDIN_MODAL.py",
+    "original": "scripts/link_jo/AJOUE_LINKDIN_OK.py"
+  },
+  "settings": {
+    "target_keywords": [
+      "data", "Data Science", "Data engineer", "computer vision", 
+      "machine learning", "AI engineer", "développeur", "ingénieur"
+    ],
+    "delays": {
+      "scroll_wait": 0.8,
+      "click_wait": 0.5,
+      "confirmation_wait": 0.3
+    },
+    "limits": {
+      "max_profiles_per_session": 300,
+      "batch_size": 10,
+      "max_scroll_attempts": 15
+    }
+  }
+}

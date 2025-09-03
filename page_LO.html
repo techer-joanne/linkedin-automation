@@ -1,0 +1,1234 @@
+<!DOCTYPE html><html><head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+<!--
+  - This file is part of the ElsaWeb project.
+  -
+  - Copyright (C) Volkswagen
+  - All Rights Reserved.
+  -
+  - src : elsaCommon.jsp
+-->
+</head><body style="margin: 0px;position: fixed"><div id="hiddenlinks" style="left:10px; top:10px; visibility:hidden; position:absolute">
+<a id="elp.elsCommon.elsaroot" href="/erwin/rp/">Elsa Root</a> 
+</div>
+
+<script>
+	var elsaRoot = document.getElementById("elp.elsCommon.elsaroot").href;
+    elsaRoot = elsaRoot.substring(0, elsaRoot.lastIndexOf("/"));
+</script>
+<link href="/erwin/rp/elsaweb/themes/common/css/elsaweb.css" rel="stylesheet" type="text/css">
+<script src="/erwin/rp/elsaweb/js/vaws.js"></script>
+<script src="/erwin/rp/elsaweb/js/toolbar.js"> </script>
+<script src="/erwin/rp/elsaweb/js/jquery.js"> </script>
+<script src="/erwin/rp/elsaweb/js/messageBox.js"></script>
+<title>
+	ELSA système ELectronique Service InformAtion (ERWIN - ERWIN)
+</title>
+<script type="text/javascript">
+/* define urls used in toolbar.js*/
+		var g_cssURL = '';
+		var g_barHiddenImgURL = '';
+		
+		var g_helpURL = '/elsaweb/ctr/HelpProcessAction';
+		var g_copyrightURL = '/elsaweb/ctr/copyright';
+		var g_applVersionURL = '/elsaweb/ctr/applicationVersion';
+		var g_applDataURL = '/elsaweb/ctr/applicationData';
+		var g_languagesURL = '/elsaweb/ctr/languages';
+		
+		var erwinMode	= true;
+		var g_reload_variable='N';
+		var g_WTdisabled = false;
+		var t_toolbar='Y';
+		var t_statusbar='Y';
+		var tplFlag='Y';
+		
+		
+		 /*Following vars used in toolbar.js*/
+	 var g_WTIconLinkNorm = "/themes/common/images/toolbar/MT_SM_ON.gif";
+	 var g_WTIconLinkOff = "/themes/common/images/toolbar/MT_SM_OFF.gif";
+	 var g_WTIconLinkOld = "/themes/common/images/toolbar/MT_SM_OLD.gif";
+	 var g_WTIconTooltipNorm = "Check-list entretien" + " [ALT+" + "7" + "]";
+	 var g_WTIconTooltipOld = "Ancienne check-list entretien : le kilométrage du véhicule a changé";
+
+ if(top.barFs && top.endOfPage) {
+	top.updateStatusBar(true,null,null,"empty","erwin","2027521926");
+top.reloadToolBar("", "N");
+top.updateWTInfo("N", "N");
+
+	} 
+ 
+var frameset;
+var originalRows;
+var callbackDMSRequestedViewAfterFishPopup;
+
+     var g_statusBar = new StatusBar('Page de démarrage',
+        '/elsaweb/ctr/vawsStartUp','','','','','','','','','','','','', '');
+
+
+g_statusBar.jobNumberTitle = 'N° dossier ElsaPro';
+g_statusBar.jobNumber = '2027521926';
+g_statusBar.dmsJobNumberTitle = 'N° OR DMS';
+g_statusBar.dmsJobNumber = '';
+g_statusBar.userNameTitle = 'Nom utilisateur';
+g_statusBar.userName = '';
+g_statusBar.srvcAdvNameTitle = 'Nom du conseiller Client';
+g_statusBar.srvcAdvName = '';
+g_statusBar.custNumTitle = 'Numéro client';
+g_statusBar.custNum = '';
+g_statusBar.vinTitle = 'FIN';
+g_statusBar.vin = '';
+g_statusBar.modelYearCodeTitle = 'Millésime';
+g_statusBar.modelYearCode = '';
+g_statusBar.salesCodeTitle = 'Code modèle';
+g_statusBar.salesCode = '';
+g_statusBar.modelDescTitle = 'Description modèle';
+g_statusBar.modelDesc = '';
+g_statusBar.engineCodeTitle = 'Code moteur';
+g_statusBar.engineCode = '';
+g_statusBar.transCodeTitle = 'Code boîte de vitesses';
+g_statusBar.transCode = '';
+g_statusBar.finalDriveCodeTitle = 'Code transmission';
+g_statusBar.finalDriveCode = '';
+g_statusBar.licensePlateTitle = 'Plaque d\'immatriculation';
+g_statusBar.licensePlate = '';
+
+function StatusBar (
+	currentActionName,
+	currentActionLink,
+	currentInfoMediaNme,
+    jobNumber,
+    userName,
+    srvcAdvName,
+    custNum,
+    vin,
+    modelYearCode,
+    salesCode,
+    modelDesc,
+    engineCode,
+    transCode,
+    finalDriveCode,
+    licensePlate
+) {
+    this.jobNumber = jobNumber;
+	this.jobNumberTitle = '';
+	this.userName = userName;
+	this.userNameTitle = '';
+    this.srvcAdvName = srvcAdvName;
+	this.srvcAdvNameTitle = '';
+    this.custNum = custNum;
+	this.custNumTitle = '';
+    this.vin = vin;
+	this.vinTitle = '';
+    this.modelYearCode = modelYearCode;
+	this.modelYearCodeTitle = '';
+    this.salesCode = salesCode;
+	this.salesCodeTitle = '';
+    this.modelDesc = modelDesc;
+	this.modelDescTitle = '';
+    this.engineCode = engineCode;
+	this.engineCodeTitle = '';
+    this.transCode = transCode;
+	this.transCodeTitle = '';
+    this.finalDriveCode = finalDriveCode;
+	this.finalDriveCodeTitle = '';
+    this.licensePlate = licensePlate;
+	this.licensePlateTitle = '';
+	this.currentActionName = currentActionName;
+	this.currentActionLink = currentActionLink;
+	this.currentInfoMediaNme = currentInfoMediaNme;
+	// function for generating the status bat text from the attributes
+	this.getState = function(pErwinMode) {
+		var stateString = ' ('
+				+ (((this.jobNumber) && (!pErwinMode)) ? this.jobNumber : '')
+				+ (this.dmsJobNumber ? ', ' + this.dmsJobNumber : '')
+				+ (this.custNum ? ', ' + this.custNum : '')
+				+ (this.vin ? ', ' + this.vin : '')
+				+ (this.modelDesc ? ', ' + this.modelDesc : '')					
+				+ (this.modelYearCode ? ', ' + this.modelYearCode : '')
+				+ (this.salesCode ? ', ' + this.salesCode : '')
+				+ (this.engineCode ? ', ' + this.engineCode : '')
+				+ (this.transCode ? ', ' + this.transCode : '')
+				+ (this.finalDriveCode ? ', ' + this.finalDriveCode : '')
+				+ (this.licensePlate ? ', ' + this.licensePlate : '')
+				+ (this.srvcAdvName ? ', ' + this.srvcAdvName : '')
+				+ ((this.jobNumber || pErwinMode) ? ', ' + this.userName : this.userName)
+				+ ')';
+				
+		if (stateString.charAt(2) == ',')
+			stateString = stateString.substr(0, 2) + stateString.substr(3);
+		if (stateString.charAt(2) == ' ')
+			stateString = stateString.substr(0, 2) + stateString.substr(3);
+		return stateString;
+	};
+}
+
+function showFishPopupOnEmptyPage(fromDmsEntryContext) {
+    var fishInfoFrame = document.getElementById("fishInfoFrame");
+    if (!fishInfoFrame) {
+        fishInfoFrame = document.createElement("frame");
+        fishInfoFrame.id = "fishInfoFrame";
+		frameset=document.getElementById("mainFs");
+        frameset.appendChild(fishInfoFrame);
+    }
+
+	originalRows=frameset.offsetHeight;
+
+    var url = '/elsaweb/ctr/vehicleDataAvailability';
+    if (fromDmsEntryContext) {
+        url += '?fromDmsEntryContext=true';
+    }
+    if (!fishInfoFrame.location)
+        fishInfoFrame.src = url;
+    else
+        fishInfoFrame.location = url;
+}
+
+ 		// Defect 16611 - improving resizing functionality
+		function resizeDivs(){
+			var mainFsDiv = document.getElementById('mainFsDiv');
+			top.mainFs.frameElement.clientHeight = mainFsDiv.style.height;
+			var h = $(window).height();
+		 	var barFsDiv = document.getElementById('barFsDiv');
+			var offHeight = $(barFsDiv).height() + $(footerFsDiv).height();
+		 	var mainFsDivHeightPx = h - offHeight;
+			var mainFsDiv=document.getElementById('mainFsDiv');
+			mainFsDiv.style.height=mainFsDivHeightPx+"px";
+			var mainFs=document.getElementById('mainFs');
+			mainFs.style.height=mainFsDivHeightPx+"px";
+			setElementsSize();
+		}
+		// Added resizing functionality for the GOA Defect - 381
+		$(window).resize(function() {		
+			resizeDivs();
+		});
+		
+			var h = $(window).height();
+            var w = screen.width;
+function doLoadToolbarAjaxPost() {
+
+		// an ajax request to get updated context parameters and reload the toolbar for reflection.
+		
+		$.ajax({
+			type: "POST",
+			url:'/erwin/rp/elsaweb/ctr/showToolbar',
+			data: "",
+			success: function(response){
+				// we have the response to set with barFs
+				$('#barFs').html(response);
+				
+			           if(top.barFs && top.endOfPage) {
+					      top.updateStatusBar(true,null,null,"empty","erwin","2027521926");
+top.reloadToolBar("", "N");
+top.updateWTInfo("N", "N");
+
+					     }
+				 
+					var toolBarDiv = document.getElementById('toolBarDiv');
+					var barFsDiv = document.getElementById('barFsDiv');
+					var mainFs=document.getElementById('mainFs');
+					var mainFsDiv=document.getElementById('mainFsDiv');
+					var offHeight = $(barFsDiv).height() + $(footerFsDiv).height();
+					var mainFsHeight=$(mainFs).height();
+					var containerDiv=document.getElementById('containerDiv');				
+					barFsDiv.style.height=$(toolBarDiv).height()+"px";
+					mainFsDiv.style.top=$(barFsDiv).outerHeight(true);
+					containerDiv.style.height="100%";
+					
+					// Defect 16611 - improving resizing functionality
+					resizeDivs();
+					
+					// defect 15873 for the windwos size in packat frame
+                    var infoFr = findFrame(window.top, "infoFr");
+					if(infoFr && infoFr.document.getElementById('checkPage') && infoFr.document.getElementById('checkPage').value == 'PACKCAT'){
+						mainFsDiv.style.height="80%";
+					}	
+				},
+			error: function(e){
+				top.location.href='/erwin/rp/elsaweb/ctr/throwToolbarReloadException?errorstatus=errorstatus';		
+			},
+			statusCode: {
+						404: function() {
+						top.location.href='/erwin/rp/elsaweb/ctr/throwToolbarReloadException?errorstatus=pagenotfound';	
+						}
+			}
+			
+		});
+		
+	}
+	
+function showLogBookOnline(){
+
+	
+		var url = "/elsaweb/ctr/elfi?vehicleWalletCallback=true&infomediaKey=BA";
+	
+		showInMainFs(url);
+		return;
+	
+	var action = "/erwin/rp/elsaweb/ctr/VehicleWalletProcessAction";
+	var opt = "location=no,status=yes,dependent=yes,width=1024,height=768,resizable=yes,scrollbars=yes";
+
+	window.open(action,'_blank',opt);
+}
+
+function initPage() {
+	if(window.frames['mainFs'] && window.frames['mainFs'].vehicleWalletCallbackFlag == true
+			&& document.getElementById('infomedia.button.BA')
+			&& !document.getElementById('infomedia.button.BA').disabled) {
+		window.frames['mainFs'].vehicleWalletCallbackFlag = false;
+		showLogBookOnline();
+	}
+}
+	
+	function reloadInfomedias()
+	{ 
+	$.ajax({
+			type: "POST",
+			url:'/erwin/rp/elsaweb/ctr/showToolbar',
+			data: "",
+			success: function(response){
+			
+				// we have the response to set with barFs
+				$('#barFs').html(response);
+				initPage();
+				var toolBarDiv = document.getElementById('toolBarDiv');
+				var barFsDiv = document.getElementById('barFsDiv');
+				var mainFs=document.getElementById('mainFs');
+				var mainFsDiv=document.getElementById('mainFsDiv');
+				var offHeight;
+				var mainFsHeight;
+				// defect 15873 for the windwos size in packat frame
+                var infoFr = findFrame(window.top, "infoFr");
+				if(infoFr && infoFr.document.getElementById('checkPage').value == 'PACKCAT'){
+					mainFsDiv.style.height="80%";
+				}
+				
+				  
+				  
+				  offHeight = $(barFsDiv).height() + $(footerFsDiv).height();
+				  
+				
+				
+				  
+				  
+				  mainFsHeight = $(mainFsDiv).height();
+				  
+				
+				var containerDiv=document.getElementById('containerDiv');	
+				var mainFs = document.getElementById('mainFs');
+				var mainFsDiv = document.getElementById('mainFsDiv');
+				barFsDiv.style.height=$(toolBarDiv).height()+"px";
+				mainFsDiv.style.top=$(barFsDiv).outerHeight(true);
+				containerDiv.style.height="100%";
+				var barFsDivPer = (offHeight / h) * 100;
+				var mainFsDivHeightPx = h - offHeight;
+				var mainFsDivPer = (mainFsDivHeightPx / h) * 100;
+
+				// Defect 16611 - improving resizing functionality
+				resizeDivs();				
+				},
+				error: function(e){
+					top.location.href='/erwin/rp/elsaweb/ctr/throwToolbarReloadException?errorstatus=errorstatus';		
+				},
+				statusCode: {
+							404: function() {
+								top.location.href='/erwin/rp/elsaweb/ctr/throwToolbarReloadException?errorstatus=errorstatus';	
+							}
+				}
+		}); 
+	}
+
+this.onload = onloadCalls;
+function onloadCalls()
+{
+	removeParamsFromUrl();	
+	doLoadToolbarAjaxPost();
+}
+
+//function for removing all parameters from URL
+function removeParamsFromUrl(){
+	var fullURL = window.location.href;
+	var urlParmas = fullURL.substring(fullURL.indexOf("?"), fullURL.length);
+	var urlWithoutParams = fullURL.replace(urlParmas, "");
+	// Update the browser's URL without reloading the page
+	window.history.replaceState({}, '', urlWithoutParams);
+}
+
+function showMessageBoxPopup(fishVerifyData) {
+	
+	var msgBoxImg = '';
+			
+	// set width of message box
+	maxWidth = 400;
+	
+	var mainFsFrame = document.getElementById('mainFs');
+	
+	showMessageBox(1, fishVerifyData, mainFsFrame, 'OK', 'top.frameset.rows=top.originalRows;if (top.callbackDMSRequestedViewAfterFishPopup) {top.callbackDMSRequestedViewAfterFishPopup();}');
+	
+	var msgBoxDiv = document.getElementById('messageBoxDiv');
+	msgBoxDiv.style.width = maxWidth + 'px';	
+	msgBoxDiv.focus();
+	
+};
+
+</script>
+
+ 
+        <div id="containerDiv" style="height: 100%;">
+            <div id="barFsDiv" style="height: 102px;">
+                <div id="barFs">
+<!--
+- This file is a part of the ElsaWeb project.
+-
+- Copyright (c) volkswagen
+- All Rights Reserved.
+-
+- src: toolBarFR-VAWS.jsp
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="/erwin/rp/elsaweb/themes/common/css/elsaweb.css" rel="stylesheet" type="text/css">
+
+<!--
+  - This file is part of the ElsaWeb project.
+  -
+  - Copyright (C) Volkswagen
+  - All Rights Reserved.
+  -
+  - src : elsaCommon.jsp
+-->
+<div id="hiddenlinks" style="left:10px; top:10px; visibility:hidden; position:absolute">
+<a id="elp.elsCommon.elsaroot" href="/erwin/rp/">Elsa Root</a> 
+</div>
+
+
+
+
+
+
+
+
+	<!--  js imports -->
+	
+	
+	<!-- StatusBar (depends on previously imported toolbar.js)  -->
+	
+
+
+
+
+<div id="prtWdCont" style="display:none">top.updateStatusBar(true,null,null,"empty","erwin",null,null,null,null,"TMBJH9NY6TF020271","2026","5AZQK2","ENYAQ SPO 85 210/82 E1P","EDFA","WDL","empty","empty");
+top.reloadToolBar("C", "N");
+top.updateWTInfo("N", "N");
+</div>
+
+<div id="toolBarDiv" style="overflow:overflow">
+<form name="statusForm">
+
+<!-- NEW MENU (IE11 Support) (DEFECT #12662)-->
+<!-- CR 4390 - Added condition for Woss Configuration & No DMS Configuration 
+								   Menu - Submenu Changed - Sub Menu Option as "Search Vehicle" only -->	
+  <!-- Included OrMa Configuration as well-->
+
+<ul class="nav clearfix">
+	<li><a id="Printmenu" class="parentmenu menuitems" onclick="getViewForPrint()" style="color: rgb(0, 0, 0) !important; pointer-events: auto;">Imprimer</a></li>
+	<li>
+		<a href="#" class="parentmenu">Recherche</a>
+		<div class="container-1" id="SearchSubMenu">
+			<div class="col1">
+				<ul>
+					
+					<li><a class="menuitems" id="searchtable_search" onclick="showInMainFs('/elsaweb/ctr/advSearchStartAction');">Recherche documentation</a></li>
+					<li><a class="menuitems" id="searchtable_vehicle" onclick="showInMainFs('/elsaweb/ctr/elfi?from=menu');">Sélection véhicule</a></li>
+				</ul>
+			</div>
+		</div>	
+	</li>
+	<li>
+		<a href="#" class="parentmenu">Info atelier</a>
+		
+		
+		
+		<div class="container-2" id="WorkShopInfoSubMenu">
+			<div class="col1" id="columnelements">
+				<ul>
+					
+					
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_1" onclick="viewModule('TPL')">Manuel Service Technique</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_2" onclick="viewModule('LO')">Rubriques de travaux</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_4" onclick="viewModule('RM')">Manuel de réparation</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_5" onclick="viewModule('BC')">Remise en état des carrosseries</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_6" onclick="viewModule('MM')">Le Spécialiste et l'Entretien</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_8" onclick="viewModule('WD')">Schémas de parcours du courant</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_9" onclick="viewModule('ET')">Test des gaz d'échappement</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_10" onclick="viewModule('MT')">Check-list entretien</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+						
+							
+							
+							
+								
+									
+										
+											
+										
+											
+												
+												    
+													<li><a class="menuitems" id="elp.toolbarVAWS.link.infomediaMenuItem_15" onclick="viewModule('INFOWWW')">Globe</a></li>	
+												
+												
+											
+												
+											
+										
+											
+									
+						
+						
+						<li><a class="menuitems" id="infomediatable_close" onclick="closeReferenceMedium();">Fermer documentation</a></li>
+				</ul>
+			</div>
+		</div>	
+	</li>
+	<li>
+		<a href="#" class="parentmenu">Feedback</a>
+		<div class="container-1" id="FeedbackSubMenu">
+			<div class="col1">
+				<ul>
+					<li><a class="menuitems" id="feedbacktable_create" onclick="showFeedbackCreateWindow()" style="pointer-events: auto;">Créer</a></li>
+					<li><a class="menuitems" id="feedbacktable_view" onclick="showFeedbackViewWindow()">Monitor</a></li>
+				</ul>
+			</div>
+		</div>	
+	</li>
+	
+	<li>
+		<a href="#" class="parentmenu">Avertissements</a>
+		<div class="container-2" id="WarningSubMenu">
+			<div class="col1">
+				<ul>
+					<li><a class="menuitems" id="warningtable_danger" onclick="showHelp('D');">Danger</a></li>
+					<li><a class="menuitems" id="warningtable_caution" onclick="showHelp('W');">Avertissement</a></li>
+					<li><a class="menuitems" id="warningtable_important" onclick="showHelp('C');">Prudence</a></li>
+					<li><a class="menuitems" id="warningtable_notes" onclick="showHelp('H');">Nota</a></li>
+					<li><a class="menuitems" id="warningtable_pyrotechnic" onclick="showHelp('P');">Pyrotechnie</a></li>
+				</ul>
+			</div>
+		</div>
+	</li>
+	<li>
+		<a href="#" class="parentmenu">Aide</a>
+		<div class="container-1" id="HelpSubMenu">
+			<div class="col1">
+				<ul>
+					<li><a class="menuitems" id="helptable_onlineHelp" onclick="showHelp('')">Aide en ligne</a></li>
+					<li><a class="menuitems" id="helptable_index" style="color:#888888" href="#">Aide Contenus / Index</a></li>
+					<li><a class="menuitems" id="helptable_version" onclick="showApplicationDataWindow()">Documentation Version des données</a></li>
+					<li><a class="menuitems" id="helptable_copyright" onclick="showCopyrightWindow()">Copyright</a></li>
+				</ul>
+			</div>
+		</div>
+	</li>
+</ul>
+
+
+
+<!-- CR 4390 - Added condition for Woss Configuration & No DMS Configuration 
+								   Menu - Submenu Tooltip Changed - Sub Menu Tooltip text as "Search Vehicle" only -->
+<!-- Included OrMa Configuration as well-->
+
+
+<div id="ButtonBarDiv" style="">
+<table class="buttonBarTable" style="width:100%">
+	<tbody><tr>
+	<td style="width:2px"></td>
+	
+
+    <!-- CR 4390 - Added condition for Woss Configuration & No DMS Configuration 
+								   Buttons hidden - Create Transaction from DMS Order -->
+    <!-- Included OrMa Configuration as well-->
+    
+	
+	
+	
+	
+	
+	<td>
+		
+		
+		
+				
+		
+		
+		  
+			<button id="toolbar.button.logout" onclick="javascript:closeAllOpenWindows();showOnTop('/elsaweb/ctr/logoff');top.window.close()" accesskey="X" title="Déconnecter [ALT+X]" type="button">
+			  <img src="/erwin/rp/elsaweb/themes/common/images/BtnImg_Logoff.gif" height="18" width="18" id="img.toolbar.button.logout" alt="Logout">
+			</button>
+		  
+		  
+		  
+	</td>
+	
+	
+
+	<td>
+		
+		
+		
+		<button type="button" id="toolbar.button.create.feedback" onclick="showFeedbackCreateWindow();" accesskey="" title="Feedback" style="display: inline-block;">
+			<img src="/erwin/rp/elsaweb/themes/common/images/BtnImg_Feedback.gif" height="18" width="18" id="img.toolbar.button.create.feedback" alt="Create feedback">
+		</button>
+	</td>
+	
+	<td>
+		
+		
+		
+		<button type="button" id="toolbar.button.create.feedbackmonitor" onclick="showFeedbackViewWindow();" accesskey="" title="Feedback Monitor">
+			<img src="/erwin/rp/elsaweb/themes/common/images/BtnImg_FeedbackMonitor.gif" height="18" width="18" id="img.toolbar.button.create.feedbackmonitor" alt="Feedback monitor">
+		</button>
+	</td>
+	
+	<td>
+		
+		
+		
+				
+		
+		<button type="button" id="toolbar.button.advanced.search" onclick="showInMainFs('/elsaweb/ctr/advSearchStartAction')" accesskey="S" title="Recherche documentation [ALT+S]">
+			<img src="/erwin/rp/elsaweb/themes/common/images/BtnImg_Search.gif" height="18" width="18" id="img.toolbar.button.advanced.search" alt="Advanced search">
+		</button>
+	</td>
+
+	<td>
+		<div id="PrinterActiveDIV" style="display:inline;">
+		
+		
+		
+				
+		<button type="button" accesskey="P" onclick="getViewForPrint(false)" id="toolbar.button.print.content" title="Imprimer [ALT+P]" style="display: inline-block;"><img src="https://skoda.erwin-store.com/erwin/rp/elsaweb/themes/common/images/BtnImg_PrinterActive.gif" height="18" width="18" id="img.toolbar.button.print.content" alt="Print content"></button>
+		
+		</div>
+	</td>
+	
+	
+		<td>
+			<div id="SaveButtonDIV" style="display:inline;">
+				
+				<button type="button" id="toolbar.button.save.content" onclick="getViewForPrint(true)" title="Enregistrer" style="display: inline-block;">
+					<img id="img.toolbar.button.save.content" width="18" height="18" alt="Save content" src="https://skoda.erwin-store.com/erwin/rp/elsaweb/themes/common/images/mt_save1.gif">
+				</button>
+			</div>
+		</td>
+	
+	
+	<td>
+		<div style="width:10px">
+			<!-- Not visible button to provide accesskey functionality for help -->
+			<button type="button" id="elp.toolbarVAWS.button.showHelp" class="button-hidden" onclick="javascript:showHelp('')" accesskey="H"></button>
+		</div>
+	</td>
+
+		<td style="width:40px"></td>
+
+		
+		  
+		<td>
+			<button type="button" id="showFirst" name="showFirst" disabled="" onclick="showIM('/showFirstInfomedia')" accesskey="P" title="Feuilleter les documentations déjà ouvertes">
+				<img src="/erwin/rp/elsaweb/themes/common/images/rsttop.gif" height="18" width="18" id="showFirstImg" alt="Show first">
+			</button>
+		</td>
+		<td>
+		<button type="button" id="showPrevious" name="showPrevious" disabled="" onclick="showIM('/showPreviousInfomedia')" accesskey="P" title="Feuilleter les documentations déjà ouvertes">
+			<img src="/erwin/rp/elsaweb/themes/common/images/rstleft.gif" height="18" width="18" id="showPreviousImg" alt="show previous"></button>
+		</td>
+		
+		<td style="width:20px"></td>
+		
+		<td>
+		<button type="button" id="showNext" name="showNext" disabled="" onclick="showIM('/showNextInfomedia')" accesskey="P" title="Feuilleter les documentations déjà ouvertes">
+			<img src="/erwin/rp/elsaweb/themes/common/images/rstright.gif" height="18" width="18" id="showNextImg" alt="Show next">
+		</button>
+		</td>
+		<td>
+		<button type="button" id="showLast" name="showLast" disabled="" onclick="showIM('/showLastInfomedia')" accesskey="P" title="Feuilleter les documentations déjà ouvertes">
+			<img src="/erwin/rp/elsaweb/themes/common/images/rstbottom.gif" height="18" width="18" id="showLastImg" alt="Show last">
+		</button>
+		</td>
+			<td style="width:100%"></td>
+		
+		
+		
+		
+		
+		 
+		
+		
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.TPL" onclick="viewModule('TPL')" accesskey="9" title="Manuel Service Technique [ALT+9]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/TPL_SM_ON.gif" height="18" width="18" id="infomedia.TPL.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.LO" onclick="viewModule('LO')" accesskey="5" title="Rubriques de travaux [ALT+5]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/AP2_SM_ON.gif" height="18" width="18" id="infomedia.LO.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.RM" onclick="viewModule('RM')" accesskey="8" title="Manuel de réparation [ALT+8]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/RM_SM_ON.gif" height="18" width="18" id="infomedia.RM.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.BC" onclick="viewModule('BC')" accesskey="2" title="Remise en état des carrosseries [ALT+2]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/BC_SM_ON.gif" height="18" width="18" id="infomedia.BC.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.MM" onclick="viewModule('MM')" accesskey="6" title="Le Spécialiste et l'Entretien [ALT+6]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/MM_SM_ON.gif" height="18" width="18" id="infomedia.MM.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.WD" onclick="viewModule('WD')" accesskey="0" title="Schémas de parcours du courant [ALT+0]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/WD_SM_ON.gif" height="18" width="18" id="infomedia.WD.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.ET" onclick="viewModule('ET')" accesskey="4" title="Test des gaz d'échappement [ALT+4]">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/ET_SM_ON.gif" height="18" width="18" id="infomedia.ET.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+					
+						
+								
+					
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.MT" onclick="viewModule('MT')" accesskey="7" title="Check-list entretien [ALT+7]">
+									<img src="https://skoda.erwin-store.com/erwin/rp/elsaweb/themes/common/images/toolbar/MT_SM_ON.gif" height="18" width="18" id="infomedia.MT.image.on" alt="Info-media active" title="Check-list entretien [ALT+7]">
+								</button>
+								
+								  
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+			
+			 
+				
+			
+				
+					
+						
+						   
+				   
+				   
+				   	   		
+				   <td>
+						
+							
+								<button type="button" id="infomedia.button.INFOWWW" onclick="viewModule('INFOWWW')" accesskey="" title="Globe">
+									<img src="/erwin/rp/elsaweb/themes/common/images/toolbar/BtnImg_Weltkugel.gif" height="18" width="18" id="infomedia.INFOWWW.image.on" alt="Info-media active">
+								</button>
+								
+							
+							
+						
+					</td>
+					
+				   
+				
+			
+	</tr>
+</tbody></table>
+</div>
+<!-- Buttons for workflow and status bar -->
+<div id="SKPBarDiv" style="">
+<table class="workFlowAndStatusBar">
+		<tbody><tr>
+			<td id="workflow.style" style="border-bottom: 1px solid black; border-right:1px solid black;"><span style="font-size:1px">&nbsp;</span></td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp1" title="1 Prise de rdv" class="button-tab" onclick="doListJobs(this, 1)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">1 Prise de rdv</button><div style="display:none;" class="button-replacer"><p style="margin-top:4px">1 Prise de rdv</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp2" title="2 Préparation rdv" class="button-tab" onclick="doListJobs(this, 2)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">2 Préparation rdv</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">2 Préparation rdv</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp3" title="3 Réception véhicule" class="button-tab" onclick="doListJobs(this, 3)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">3 Réception véhicule</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">3 Réception véhicule</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp4" title="4 Prestation de services" class="button-tab" onclick="doListJobs(this, 4)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">4 Prestation de services</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">4 Prestation de services</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp5" title="5 Contrôle qualité" class="button-tab" onclick="doListJobs(this, 5)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">5 Contrôle qualité</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">5 Contrôle qualité</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp6" title="6 Restitution du véhicule" class="button-tab" onclick="doListJobs(this, 6)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">6 Restitution véhicule</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">6 Restitution véhicule</p></div>
+			</td>
+			<td class="workFlowAndStatusBarCell">
+			<button type="button" name="btn" id="vaws.button.skp7" title="7 Suivi" class="button-tab" onclick="doListJobs(this, 7)" disabled="true" onmouseover="this.setAttribute('className', 'button-tab_over');" onmouseout="this.setAttribute('className', 'button-tab');">7 Suivi</button><div style="display:none" class="button-replacer"><p style="margin-top:4px">7 Suivi</p></div>
+			</td>
+			<td style="width: 100%; border-bottom: 1px solid black;">&nbsp;</td>
+		</tr>
+		</tbody></table>
+	</div>
+	
+	<table class="workFlowAndStatusBar">
+		<tbody><tr>
+			<td class="titleBarTextCell">
+			<div id="statusBarDiv" class="TitleBarText"><a class="statusaction" href="https://skoda.erwin-store.com/erwin/rp/elsaweb/ctr/vawsStartUp?removeSessionAttr=true" target="mainFs">Page de démarrage</a> / Rubriques de travaux  (TMBJH9NY6TF020271, ENYAQ SPO 85 210/82 E1P, 2026, 5AZQK2, EDFA, WDL, erwin)</div>
+			</td>
+		</tr>
+	</tbody></table>
+</form>
+</div>
+<form name="endOfPage" style="display:none"></form>
+
+</div>
+            </div>
+            <div id="mainFsDiv" style="height: 578px;">
+				<iframe id="mainFs" name="mainFs" src="/erwin/rp/elsaweb/ctr/vawsStartUp" class="elsaFsCore" style="height: 578px;">
+				</iframe>
+            </div>
+            <div id="footerFsDiv" style="height:0px">
+                                                
+            </div>
+        </div>
+    
+</body></html>

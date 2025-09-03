@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(timeout 120 python AJOUE_LINKDIN_OK.py)",
+      "Read(C:\\Users\\joann\\Pictures\\Screenshots/**)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
